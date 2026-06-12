@@ -9,6 +9,27 @@ function App() {
 
   return (
     <>
+      <nav className="navbar">
+        <span className="navbar-title">My App</span>
+        <ul className="navbar-links">
+          <li>
+            <a className="navbar-link" href="https://react.dev/learn" target="_blank" rel="noreferrer">
+              Docs
+            </a>
+          </li>
+          <li>
+            <a className="navbar-link" href="https://discord.gg/reactjs" target="_blank" rel="noreferrer">
+              Community
+            </a>
+          </li>
+          <li>
+            <a className="navbar-link" href="https://github.com/reactjs" target="_blank" rel="noreferrer">
+              GitHub
+            </a>
+          </li>
+        </ul>
+      </nav>
+
       <div id="center">
         {/* Layered isometric hero graphic */}
         <div className="hero">
