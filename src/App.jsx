@@ -1,102 +1,110 @@
+import { useState } from 'react';
+import './App.css';
+import heroImg from './assets/hero.png';
+import reactLogo from './assets/react.svg';
+import viteLogo from './assets/vite.svg';
+
 function App() {
+  const [count, setCount] = useState(0);
+
   return (
-    <div style={styles.container}>
-      
-      {/* Top Section */}
-      <div style={styles.hero}>
-        <img
-          src="https://vitejs.dev/logo.svg"
-          alt="logo"
-          style={styles.logo}
-        />
+    <>
+      <div id="center">
+        {/* Layered isometric hero graphic */}
+        <div className="hero">
+          <img className="base" src={heroImg} alt="Isometric Base" />
+          <img className="framework" src={reactLogo} alt="React logo" />
+          <img className="vite" src={viteLogo} alt="Vite logo" />
+        </div>
 
-        <h1 style={styles.title}>Welcome to My React App</h1>
+        {/* Title and Badge */}
+        <h1>Start React</h1>
 
-        <p style={styles.subtitle}>
-          Build fast modern web apps using React + Vite ⚡
+        <p>
+          Welcome to React! Edit <code>src/App.jsx</code> to see your changes live.
         </p>
 
-        <button style={styles.button}>
-          Get Started
+        {/* Counter Button demonstrating React useState */}
+        <button className="counter" onClick={() => setCount(count + 1)}>
+          Try useState: {count} clicks
         </button>
       </div>
 
-      {/* Cards Section */}
-      <div style={styles.cards}>
-        
-        <div style={styles.card}>
-          <h2>Documentation</h2>
-          <p>Learn how to build React apps step by step</p>
+      {/* Bottom section (Grid cards) */}
+      <div id="next-steps" className="ticks">
+        {/* Core Learning Card */}
+        <div id="docs">
+          <svg className="icon" viewBox="0 0 21 20">
+            <use href="/icons.svg#documentation-icon" />
+          </svg>
+          <h2>Core Learning</h2>
+          <p>Master components, props, and hooks</p>
+
+          <ul>
+            <li>
+              <a href="https://react.dev/learn" target="_blank" rel="noreferrer">
+                <img className="logo" src={reactLogo} alt="React Logo" />
+                React Docs
+              </a>
+            </li>
+            <li>
+              <a href="https://react.dev/reference/react/hooks" target="_blank" rel="noreferrer">
+                <img className="logo" src={reactLogo} alt="React Logo" />
+                Learn Hooks
+              </a>
+            </li>
+          </ul>
         </div>
 
-        <div style={styles.card}>
-          <h2>Fast Development</h2>
-          <p>Vite gives you instant reload and fast builds</p>
-        </div>
+        {/* Community & Templates Card */}
+        <div>
+          <svg className="icon" viewBox="0 0 20 20">
+            <use href="/icons.svg#social-icon" />
+          </svg>
+          <h2>Community & Templates</h2>
+          <p>Find starter code and ask questions</p>
 
-        <div style={styles.card}>
-          <h2>Community</h2>
-          <p>Join millions of React developers worldwide</p>
+          <ul>
+            <li>
+              <a href="https://github.com/reactjs" target="_blank" rel="noreferrer">
+                <svg className="button-icon" viewBox="0 0 19 19">
+                  <use href="/icons.svg#github-icon" />
+                </svg>
+                GitHub Templates
+              </a>
+            </li>
+            <li>
+              <a href="https://discord.gg/reactjs" target="_blank" rel="noreferrer">
+                <svg className="button-icon" viewBox="0 0 20 19">
+                  <use href="/icons.svg#discord-icon" />
+                </svg>
+                React Discord
+              </a>
+            </li>
+            <li>
+              <a href="https://x.com/reactjs" target="_blank" rel="noreferrer">
+                <svg className="button-icon" viewBox="0 0 19 19">
+                  <use href="/icons.svg#x-icon" />
+                </svg>
+                React News
+              </a>
+            </li>
+            <li>
+              <a href="https://bsky.app/search?q=reactjs" target="_blank" rel="noreferrer">
+                <svg className="button-icon" viewBox="0 0 16 17">
+                  <use href="/icons.svg#bluesky-icon" />
+                </svg>
+                Bluesky Feed
+              </a>
+            </li>
+          </ul>
         </div>
-
       </div>
-    </div>
+
+      {/* Spacer block at the bottom */}
+      <div id="spacer"></div>
+    </>
   );
 }
-
-const styles = {
-  container: {
-    fontFamily: "Arial",
-    backgroundColor: "#0f0f0f",
-    color: "white",
-    minHeight: "100vh",
-    textAlign: "center",
-    padding: "40px"
-  },
-
-  hero: {
-    marginBottom: "60px"
-  },
-
-  logo: {
-    width: "80px",
-    marginBottom: "20px"
-  },
-
-  title: {
-    fontSize: "40px",
-    marginBottom: "10px"
-  },
-
-  subtitle: {
-    fontSize: "18px",
-    opacity: 0.7,
-    marginBottom: "20px"
-  },
-
-  button: {
-    padding: "12px 24px",
-    fontSize: "16px",
-    border: "none",
-    borderRadius: "8px",
-    cursor: "pointer",
-    backgroundColor: "#646cff",
-    color: "white"
-  },
-
-  cards: {
-    display: "flex",
-    justifyContent: "center",
-    gap: "20px",
-    flexWrap: "wrap"
-  },
-
-  card: {
-    backgroundColor: "#1a1a1a",
-    padding: "20px",
-    borderRadius: "12px",
-    width: "250px"
-  }
-};
 
 export default App;
